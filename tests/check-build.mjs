@@ -198,11 +198,14 @@ try {
   cpSync(join(ROOT, "tools/site-content.mjs"), join(temp, "tools/site-content.mjs"));
   cpSync(join(ROOT, "tools/blog.mjs"), join(temp, "tools/blog.mjs"));
   cpSync(join(ROOT, "content"), join(temp, "content"), { recursive: true });
+  mkdirSync(join(temp, "assets/brand"), { recursive: true });
+  cpSync(join(ROOT, "assets/brand/zoe-life-mark.png"), join(temp, "assets/brand/zoe-life-mark.png"));
   const seeded = {
     ...PRESERVED,
     payments: {
       ...emptyPayments(),
-      journal: { ...emptyPayments().journal, gumroad: "https://example.gumroad.com/l/journal" },
+      devotional: { ...emptyPayments().devotional, amazon: "https://www.amazon.com/dp/TESTDEVOTIONAL" },
+      journal: { ...emptyPayments().journal, amazon: "https://www.amazon.com/dp/TESTJOURNAL", gumroad: "https://example.gumroad.com/l/journal" },
     },
   };
   writeFileSync(
@@ -215,6 +218,14 @@ try {
     encoding: "utf8",
   });
   check("Preserve rebuild exits cleanly", run.status === 0, run.stderr);
+  if (run.status === 0) {
+    const books = readFileSync(join(temp, "books.html"), "utf8");
+    const etsy = books.indexOf('href="https://zoelifehub.etsy.com"');
+    const gumroad = books.indexOf('href="https://zoelifehub.gumroad.com"');
+    const amazon = books.lastIndexOf("Buy on Amazon");
+    check("Digital stores follow Amazon and are labeled digital only",
+      amazon >= 0 && amazon < etsy && etsy < gumroad && books.includes("DIGITAL COPIES ONLY"));
+  }
   const built = JSON.parse(readFileSync(join(temp, "js/config.js"), "utf8").slice(
     readFileSync(join(temp, "js/config.js"), "utf8").indexOf("{"),
     readFileSync(join(temp, "js/config.js"), "utf8").lastIndexOf("}") + 1
