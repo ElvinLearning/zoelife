@@ -837,6 +837,19 @@ ${payButtons("journal") ? "        " + payButtons("journal") + "\n" : ""}      <
       </article></div>
 </div></section>
 
+${!STAGING ? `<!-- Digital stores use the client-approved storefront links, not print order links. -->
+<section id="digital-editions" aria-labelledby="digital-editions-title">
+  <div class="wrap">
+    <p class="eyebrow">DIGITAL COPIES ONLY</p>
+    <h2 id="digital-editions-title">Shop Digital Editions</h2>
+    <p>Browse Zoe Life’s digital devotional and journal on Etsy or Gumroad. These are downloads only. No printed books are shipped.</p>
+    <div class="btn-row">
+      <a class="btn btn-secondary" href="https://zoelifehub.etsy.com" target="_blank" rel="noopener noreferrer">Shop digital copies on Etsy<span class="visually-hidden">, opens in a new tab</span></a>
+      <a class="btn btn-secondary" href="https://zoelifehub.gumroad.com" target="_blank" rel="noopener noreferrer">Shop digital copies on Gumroad<span class="visually-hidden">, opens in a new tab</span></a>
+    </div>
+  </div>
+</section>` : ""}
+
 <section id="group-orders"><div class="wrap">
 <p class="eyebrow">GROUP &amp; BULK ORDERS</p>
 <h2>Interested in Ordering Multiple Copies?</h2>
